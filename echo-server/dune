@@ -1,0 +1,4 @@
+(executable
+ (name echoserver)
+ (libraries dream tyxml)
+ (preprocess (pps lwt_ppx)))
