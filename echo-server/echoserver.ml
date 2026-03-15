@@ -29,8 +29,8 @@ let get_msg request =
 
 let post_msg request =
   let%lwt body = Dream.body request in
-  let msg = body |> Yojson.Safe.from_string |> msg_request_of_yojson in
-  let response = { msg = msg.msg; timestamp = Unix.gettimeofday () } in
+  let request = body |> Yojson.Safe.from_string |> msg_request_of_yojson in
+  let response = { msg = request.msg; timestamp = Unix.gettimeofday () } in
   response |> yojson_of_msg_response |> Yojson.Safe.to_string  |> Dream.json
 
 let () =
