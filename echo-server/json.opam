@@ -1,0 +1,16 @@
+opam-version: "2.0"
+name: "echoserver"
+version: "0.1.0"
+synopsis: "A simple http server to play around with OCaml and Dream"
+maintainer: "Daniel Kuschel"
+authors: ["Daniel Kuschel"]
+license: "MIT"
+build: [
+  ["dune" "build" "-p" name "-j" jobs]
+]
+depends: [
+  "ocaml" {>= "4.14.0"}
+  "dune" {>= "3.21.1" & build}
+  "dream" {>= "1.0.0~alpha8"}
+  "ppx_yojson_conv" {>= "0.17.1"}
+]
